@@ -1,0 +1,27 @@
+{
+  "name": "@local/dsh-bash-job-policy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "主 agent 的本地 Bash 长命令转后台，子 agent 在原工具调用内等到结算",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.2.3-alpha.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

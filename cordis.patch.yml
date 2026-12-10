@@ -1,0 +1,8 @@
+- id: bash-sandbox
+  config:
+    timeoutMs: 5000
+    maxTimeoutMs: 5000
+
+- insert:
+    - id: bash-job-policy
+      name: '@local/dsh-bash-job-policy'

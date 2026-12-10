@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bash 长命令策略",
+    "description": "主 agent 的本地 Bash 长命令转后台并由结算通知唤醒。子 agent 在原工具调用中等到结算。",
+    "detail": "docs/DETAIL.md"
+  }
+}
