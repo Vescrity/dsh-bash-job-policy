@@ -2,7 +2,7 @@
   "name": "@local/dsh-bash-job-policy",
   "version": "0.1.0",
   "private": true,
-  "description": "主 agent 的本地 Bash 长命令转后台，子 agent 在原工具调用内等到结算",
+  "description": "统一 Bash 前台等待上限，保留有后台任务的空闲子代理。",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -17,7 +17,10 @@
     "icon.svg"
   ],
   "engines": {
-    "dsh": "^0.2.3-alpha.3"
+    "dsh": "^0.2.3-alpha.4"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "^0.2.3-alpha.4"
   },
   "dsh": {
     "bundle": {

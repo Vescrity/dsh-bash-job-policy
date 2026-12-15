@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Bash 长命令策略",
-    "description": "主 agent 的本地 Bash 长命令转后台并由结算通知唤醒。子 agent 在原工具调用中等到结算。",
+    "description": "统一 Bash 前台等待上限，阻止阻塞取结果。子代理可结束回合，后台命令完成后自动唤醒。",
     "detail": "docs/DETAIL.md"
   }
 }

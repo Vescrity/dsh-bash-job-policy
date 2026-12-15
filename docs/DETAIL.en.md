@@ -1,13 +1,8 @@
 # Bash job policy
 
-## Main agent
+Main agents and subagents share the same foreground wait limit (`bash-sandbox.maxTimeoutMs`, 5000 ms by default). A larger explicit timeout cannot extend it. This window excludes approval and cleanup overhead.
 
-Local `bash` waits up to five seconds in the foreground, even if `timeoutMs` is longer. Once admitted to the job registry, a command still running at its foreground deadline moves to the background. Use `run_in_background: true` to start a long command in the background immediately. Completion delivers a notice and wakes the agent when idle.
-
-The policy rejects `job_output(wait: true)` and reads of active jobs. Continue independent work and end the turn when progress depends on a background job. Read the result after the completion notice.
-
-## Subagents
-
-When a local `bash` command moves to the background, the original tool call waits and returns the command output and exit status. The default deadline for a promoted command is ten minutes from its start. Use `timeoutMs` for a shorter deadline. A timeout or cancellation requests that the command stop. Subagents cannot set `run_in_background: true`.
-
-Remote execution environments, `pwsh`, and persistent terminals use their own timeout mechanisms.
+- Use `run_in_background: true` to get a job id immediately. Local foreground commands move to background jobs at the deadline when admitted; otherwise they may time out. Remote environments may not promote commands.
+- The policy rejects `job_output(wait: true)`, reads of active jobs and `wait_agent` while the caller owns live Bash jobs. It discourages polling without parsing shell commands.
+- Continue independent work or end the turn and wait to be woken; the prompt asks the model not to make unnecessary checks just to wait for a result. A non-waking inbox entry keeps idle subagents resident until native job notifications wake them. The entry is removed before the next step or when the last job settles without a notice.
+- Leave the default `tool-jobs` wakeup delivery enabled. Explicit stops, errors, plugin unload and host shutdown can still end a child activation.

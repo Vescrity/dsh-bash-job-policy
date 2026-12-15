@@ -1,6 +1,5 @@
 - id: bash-sandbox
   config:
-    timeoutMs: 5000
     maxTimeoutMs: 5000
 
 - insert:

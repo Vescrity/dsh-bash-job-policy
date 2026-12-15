@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Bash job policy",
-    "description": "Long local Bash commands move to the background for the main agent and wake it on completion. Subagents receive the result in the original tool call.",
+    "description": "Cap foreground Bash waits, prevent blocking reads and keep idle subagents resident until background commands settle.",
     "detail": "docs/DETAIL.en.md"
   }
 }
